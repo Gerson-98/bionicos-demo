@@ -92,7 +92,7 @@ const Demo = (() => {
     try {
       localStorage.setItem(CLAVE, JSON.stringify({ version: VERSION, dia: diaDeHoy() }));
       // La franja de "haz tu respaldo" no tiene sentido en la demo.
-      localStorage.setItem('ventpro_ultimo_respaldo', String(Date.now()));
+      localStorage.setItem('bionicos_ultimo_respaldo', String(Date.now()));
     } catch (err) {
       // sin almacenamiento: la demo funciona igual, solo se volverá a cargar
     }
@@ -363,7 +363,7 @@ const Demo = (() => {
       conAcceso[0];
     if (!elegido) return null;
     const sesion = { id: elegido.id, nombre: elegido.nombre, usuario: elegido.usuario, rol: elegido.rol };
-    localStorage.setItem('ventpro_sesion', JSON.stringify(sesion));
+    localStorage.setItem('bionicos_sesion', JSON.stringify(sesion));
     return sesion;
   }
 

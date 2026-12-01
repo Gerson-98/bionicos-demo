@@ -1,4 +1,4 @@
-const CACHE_NAME = 'los-bionicos-v48';
+const CACHE_NAME = 'los-bionicos-v49';
 
 const ARCHIVOS_ESTATICOS = [
   './',
@@ -98,7 +98,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((nombres) => {
       return Promise.all(
         nombres
-          .filter((nombre) => nombre !== CACHE_NAME)
+          .filter((nombre) => nombre.startsWith('los-bionicos-') && nombre !== CACHE_NAME)
           .map((nombre) => caches.delete(nombre))
       );
     })
